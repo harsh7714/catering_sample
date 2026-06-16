@@ -17,13 +17,13 @@ const Navbar = () => {
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
+    const [prevPathname, setPrevPathname] = useState(location.pathname);
+
     // Close mobile menu when route changes
-    useEffect(() => {
-        // eslint-disable-next-line
-        if (isOpen) {
-            setIsOpen(false);
-        }
-    }, [location, isOpen]);
+    if (location.pathname !== prevPathname) {
+        setPrevPathname(location.pathname);
+        setIsOpen(false);
+    }
 
     const navLinks = [
         { name: 'Home', path: '/' },
